@@ -26,7 +26,7 @@ app.get('/files/:filename', (req, res) => {
 
 // 4: Hardcoded credentials (CWE-798) — target of the custom query
 const DB_PASSWORD_PLACEHOLDER = 'placeholder';
-const API_SECRET = 'sk-live-abcdef1234567890';
+const API_SECRET = 'placeholder-key';
 
 // 5: Open redirect (CWE-601)
 app.get('/redirect', (req, res) => {
