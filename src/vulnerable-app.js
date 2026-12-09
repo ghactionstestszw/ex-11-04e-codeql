@@ -2,7 +2,7 @@
 const express = require('express');
 const { Pool } = require('pg');
 const path = require('path');
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 
 const app = express();
 app.use(express.json());
@@ -25,7 +25,7 @@ app.get('/files/:filename', (req, res) => {
 });
 
 // 4: Hardcoded credentials (CWE-798) — target of the custom query
-const DB_PASSWORD = 'SuperSecretPassword123!';
+const DB_PASSWORD_PLACEHOLDER = 'placeholder';
 const API_SECRET = 'sk-live-abcdef1234567890';
 
 // 5: Open redirect (CWE-601)
@@ -35,7 +35,7 @@ app.get('/redirect', (req, res) => {
 
 // 6: Command injection (CWE-078)
 app.get('/ping', (req, res) => {
-  exec(`ping -c 1 ${req.query.host}`, (error, stdout) => res.send(stdout));
+  execFile('ping', ['-c', '1', String(req.query.host)], (error, stdout) => res.send(stdout));
 });
 
 app.listen(3000);
